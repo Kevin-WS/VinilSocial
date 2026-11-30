@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinil Social Clube — Vitrine de Discos &amp; Músicas | Porto Alegre</title>
+
+  <!-- Fontes Editoriais Analógicas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Folha de Estilos Externa -->
+  <link rel="stylesheet" href="./3_style_cliente.css" />
+  <link rel="stylesheet" href="./4_vitrola.css" />
+  <link rel="stylesheet" href="./5_vitrola_menu.css" />
+</head>
+<body>
+
+  <!-- Textura sutil de papel analógico -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Barra Superior de Aviso -->
+  <div class="top-strip" id="inicio">
+    <span>CURADORIA ANALÓGICA INDEPENDENTE</span>
+    <span class="separator">•</span>
+    <span>SELEÇÃO DE DISCOS &amp; MÚSICAS DO ACERVO</span>
+    <span class="separator">•</span>
+    <span>PORTO ALEGRE, RS</span>
+  </div>
+
+  <!-- Cabeçalho Principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" id="resetFiltersBrand">
+        <img class="brand-logo" src="./images/vinil.social.clube.png" alt="Logo Vinil Social Clube" />
+        <div class="brand-text">
+          <span class="brand-title">VINIL SOCIAL CLUBE</span>
+          <span class="brand-sub">ACERVO FONOGRÁFICO • POA</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-link" id="navHomeLink">Início</a>
+        <a href="#catalogo" class="nav-link" id="navCatalogLink">Catálogo</a>
+        <a href="#contactForm" class="nav-link" id="navContactLink">Contato</a>
+        <a href="#localizacao" class="nav-link" id="navLocationLink">Localização</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search-box" id="searchForm" role="search">
+          <label for="searchInput" class="sr-only">Buscar artista, disco ou música</label>
+          <div class="search-control">
+            <input type="search" id="searchInput" placeholder="Artista, disco ou música..." autocomplete="off" />
+            <button class="search-submit" type="submit" aria-label="Buscar no acervo">
+              <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                <circle cx="10" cy="10" r="6.5"></circle>
+                <circle cx="10" cy="10" r="2.1"></circle>
+                <path d="m14.8 14.8 5.2 5.2"></path>
+                <path d="M7.2 8.2a3.1 3.1 0 0 1 2.3-1.4"></path>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Editorial -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="stamp-tag">VITRINE DO ESTABELECIMENTO • LOTE ATUAL</div>
+        <h1>O som analógico com alma de garimpo independente.</h1>
+        <p>
+          Conheça parte das músicas e prensagens que fazem parte do nosso acervo em Porto Alegre: clássicos brasileiros, jazz e blues históricos, anos 80 e edições novas lacradas.
+        </p>
+        <div class="hero-cta-group">
+          <button type="button" class="btn-primary vitrola-open-btn" id="openVitrola">
+            ♫ Experiência Musical
+          </button>
+          <a href="#catalogo" class="btn-secondary">Ver Discos em Vitrine</a>
+          <a href="#contato" class="btn-secondary" id="btnContactHero">Falar com a Equipe</a>
+        </div>
+
+        <div class="hero-specs">
+          <div class="spec-item">
+            <span class="spec-code">CURADORIA</span>
+            <strong>Seleção da Casa</strong>
+          </div>
+          <div class="spec-item">
+            <span class="spec-code">REPERTÓRIO</span>
+            <strong>Músicas &amp; Prensagens</strong>
+          </div>
+          <div class="spec-item">
+            <span class="spec-code">ATENDIMENTO</span>
+            <strong>Contato Direto com a Loja</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Destaque Tátil / Vitrine de Turntable -->
+      <aside class="hero-showcase" aria-label="Destaque da Curadoria">
+        <div class="showcase-card">
+          <div class="showcase-header">
+            <span class="mono-label">DESTAQUE DO ACERVO // CAT. 01</span>
+            <span class="badge badge-used">USADO • VG+</span>
+          </div>
+          <div class="showcase-vinyl-stage">
+            <div class="showcase-sleeve" id="heroSleeve">
+              <div class="sleeve-art sleeve-milton">
+                <span class="sleeve-artist">MILTON NASCIMENTO</span>
+                <span class="sleeve-album">As Músicas de Milton Nascimento</span>
+                <span class="sleeve-seal">MPB CLÁSSICA  BRASIL</span>
+              </div>
+            </div>
+            <div class="showcase-disc" aria-hidden="true">
+              <div class="disc-label">
+                <span>VINIL SOCIAL CLUBE</span>
+                <small>33⅓ RPM</small>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-footer">
+            <div>
+              <p class="showcase-price">Lado A &amp; Lado B • 1978</p>
+              <p class="showcase-installment">Consulte disponibilidade com a loja</p>
+            </div>
+            <button type="button" class="btn-add-featured" data-id="milton-01">Consultar Disco</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Faixa de Curadoria Temática -->
+  <section class="curation-bar" aria-label="Curadorias temáticas">
+    <div class="container curation-inner">
+      <span class="curation-title">PRATELEIRAS:</span>
+      <div class="curation-pills" id="curationPills">
+        <button type="button" class="pill active" data-curator="all">Todo o Acervo</button>
+        <button type="button" class="pill" data-filter-type="condition" data-filter-value="usado">Discos Usados</button>
+        <button type="button" class="pill" data-filter-type="condition" data-filter-value="novo">Discos Novos</button>
+        <button type="button" class="pill" data-filter-type="origin" data-filter-value="brasil">Brasil</button>
+        <button type="button" class="pill" data-filter-type="origin" data-filter-value="mundo">Mundo</button>
+        <button type="button" class="pill" data-filter-type="promo" data-filter-value="true">Destaques</button>
+        <button type="button" class="pill" data-curator="brasil">Clássicos do Brasil</button>
+        <button type="button" class="pill" data-curator="jazz-blues">Jazz &amp; Blues</button>
+        <button type="button" class="pill" data-curator="anos-80">Anos 80 &amp; Pop Rock</button>
+        <button type="button" class="pill" data-curator="novos">Lacrados de Fábrica</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vitrine / Catálogo Principal -->
+  <main id="catalogo" class="catalog-section">
+    <div class="container">
+      <div class="catalog-header">
+        <div>
+          <span class="mono-label">SELEÇÃO DE DISCOS &amp; MÚSICAS</span>
+          <h2 id="catalogHeading">Todos os Discos em Vitrine</h2>
+        </div>
+
+        <div class="catalog-controls">
+          <span class="results-counter" id="resultsCounter">12 títulos em exibição</span>
+          <label for="sortSelect" class="sr-only">Ordenar vitrine</label>
+          <select id="sortSelect" class="vintage-select">
+            <option value="featured">Curadoria da Loja</option>
+            <option value="year-desc">Ano (Mais Recentes)</option>
+            <option value="year-asc">Ano (Mais Antigos)</option>
+            <option value="title-asc">Título (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grade de Produtos -->
+      <div class="records-grid" id="recordsGrid"></div>
+
+      <!-- Estado Vazio -->
+      <div class="empty-state hidden" id="emptyState">
+        <h3>Nenhum disco encontrado nesta busca.</h3>
+        <p>Tente buscar por outro artista ou limpe os filtros ativos para voltar à vitrine completa.</p>
+        <button type="button" class="btn-primary" id="clearAllFiltersBtn">Mostrar Todos os Discos</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Seção / Aba de Contatos da Loja -->
+  <section id="contato" class="contact-section" aria-label="Contatos da loja">
+    <div class="container">
+      <div class="catalog-header">
+        <div>
+          <span class="mono-label">ATENDIMENTO &amp; CONTATO</span>
+          <h2>Fale com o Vinil Social Clube</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <span class="stamp-tag">CANAL DIRETO • PORTO ALEGRE</span>
+          <h3>Tire dúvidas sobre discos e músicas da loja</h3>
+          <p class="contact-lead">
+            Esta vitrine apresenta parte do repertório do nosso espaço. Clique em qualquer disco para trazer o título direto para a sua mensagem ou fale conosco pelos canais oficiais.
+          </p>
+
+          <ul class="contact-channels">
+            <li>
+              <span class="spec-code">WHATSAPP</span>
+              <strong>(51) 99167-6515</strong>
+            </li>
+            <li>
+              <span class="spec-code">E-MAIL</span>
+              <strong>manoelcanepa@gmail.com</strong>
+            </li>
+            <li>
+              <span class="spec-code">LOCALIZAÇÃO</span>
+              <strong>Porto Alegre, Rio Grande do Sul</strong>
+            </li>
+          </ul>
+
+          <div class="contact-actions-row">
+            <a
+              href="https://wa.me/5551991676515?text=Ol%C3%A1%2C%20vim%20pela%20vitrine%20do%20Vinil%20Social%20Clube%20e%20gostaria%20de%20falar%20com%20a%20loja."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+              id="whatsappDirectLink"
+            >
+              Chamar no WhatsApp
+            </a>
+            <a href="mailto:manoelcanepa@gmail.com" class="btn-secondary">Enviar E-mail</a>
+          </div>
+        </div>
+
+        <form class="contact-form-card" id="contactForm">
+          <div class="selected-record-banner hidden" id="selectedRecordBanner">
+            <span class="mono-label">DISCO EM CONSULTA:</span>
+            <strong id="selectedRecordText"></strong>
+          </div>
+
+          <div class="form-field">
+            <label for="contactName">Seu nome</label>
+            <input type="text" id="contactName" name="name" placeholder="Como podemos te chamar?" required />
+          </div>
+
+          <div class="form-field">
+            <label for="contactPhoneOrEmail">WhatsApp ou E-mail</label>
+            <input type="text" id="contactPhoneOrEmail" name="contact" placeholder="(51) 99999-9999 ou voce@email.com" required />
+          </div>
+
+          <div class="form-field">
+            <label for="contactMessage">Mensagem / Disco ou música de interesse</label>
+            <textarea
+              id="contactMessage"
+              name="message"
+              rows="4"
+              placeholder="Escreva sua mensagem ou pergunte sobre algum disco ou música da vitrine..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary btn-submit-contact">Enviar Contato</button>
+          <p class="contact-feedback" id="contactFeedback" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Encarte / Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="brand footer-brand">
+          <img class="brand-logo" src="./images/vinil.social.clube.png" alt="Logo Vinil Social Clube" />
+          <div class="brand-text">
+            <span class="brand-title">VINIL SOCIAL CLUBE</span>
+            <span class="brand-sub">PORTO ALEGRE • RS</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Espaço dedicado à cultura do vinil, curadoria musical e troca com ouvintes e colecionadores em Porto Alegre.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>NOVIDADES DO ACERVO</h4>
+        <p class="footer-desc">Deixe seu e-mail para acompanhar quando novas seleções entrarem na vitrine.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <label for="newsletterEmail" class="sr-only">Seu melhor e-mail</label>
+          <input type="email" id="newsletterEmail" placeholder="seuemail@exemplo.com.br" required />
+          <button type="submit">Avisar</button>
+        </form>
+        <p class="newsletter-feedback" id="newsletterFeedback" role="status"></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>ATENDIMENTO &amp; CONTATO</h4>
+        <ul class="footer-list">
+          <li>WhatsApp: (51) 99167-6515</li>
+          <li>E-mail: manoelcanepa@gmail.com</li>
+          <li id="localizacao">Av. Borges de Medeiros, 752 Lj 32. POA/RS</li>
+          <li>Atendimento e consultas direto com a equipe</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Vinil Social Clube — Todos os direitos reservados.</span>
+      <span class="mono-label">33⅓ RPM • ANALOG SOUND</span>
+    </div>
+  </footer>
+
+  <!-- Toast de Notificação -->
+  <div class="toast" id="toastNotification" role="status" aria-live="polite"></div>
+
+
+  <!-- EXPERIÊNCIA MUSICAL | MENU TOCA-DISCOS -->
+  <section class="vinyl-experience" id="vitrolaModal" role="dialog"
+           aria-modal="true" aria-hidden="true" aria-labelledby="turntableTitle" aria-describedby="turntableDescription" hidden>
+    <div class="vinyl-experience__backdrop" data-close-vitrola></div>
+
+    <div class="vinyl-experience__window" id="vitrolaWindow" role="document">
+      <header class="vsc-modal-topbar">
+        <span class="vsc-modal-code">VINIL SOCIAL CLUBE // EXPERIÊNCIA SONORA</span>
+        <div class="vsc-modal-topbar-right">
+          <span class="vsc-rpm-tag">33⅓ RPM</span>
+          <button type="button" class="vinyl-experience__expand" id="expandVitrola"
+                  aria-expanded="false" aria-controls="vitrolaWindow">Expandir</button>
+          <button type="button" class="vinyl-experience__close" id="closeVitrola"
+                  aria-label="Fechar experiência musical">×</button>
+        </div>
+      </header>
+
+      <section class="turntable-card" aria-label="Menu interativo toca-discos">
+        <header class="turntable-header">
+          <span class="mono-label">VINIL SOCIAL CLUBE // MENU 01</span>
+          <span class="turntable-speed">33⅓ RPM</span>
+        </header>
+
+        <div class="turntable-layout">
+          <div class="turntable-stage" role="img" aria-label="Toca-discos ilustrado">
+            <div class="turntable-platter">
+              <div class="turntable-record" id="turntableRecord">
+                <div class="turntable-label" id="turntableLabel">
+                  <strong id="turntableTrackNumber">01</strong>
+                  <small>33⅓ RPM</small>
+                </div>
+              </div>
+              <div class="turntable-glare" aria-hidden="true"></div>
+            </div>
+            <svg class="turntable-tonearm" id="turntableTonearm" viewBox="0 0 180 250" aria-hidden="true">
+              <circle cx="126" cy="30" r="20" class="tonearm-counterweight" />
+              <circle cx="126" cy="30" r="8" class="tonearm-pivot" />
+              <path d="M126 30 L77 153" class="tonearm-shaft" />
+              <path d="M77 153 L68 173" class="tonearm-cartridge" />
+              <path d="M65 174 L73 177" class="tonearm-stylus" />
+            </svg>
+            <span class="turntable-deck-mark">VSC • DIRECT DRIVE</span>
+          </div>
+
+          <div class="turntable-info">
+            <div class="turntable-details" id="turntableDetails" aria-live="polite">
+              <span class="turntable-eyebrow" id="turntableSubtitle"></span>
+              <h2 id="turntableTitle"></h2>
+              <p id="turntableDescription"></p>
+              <button type="button" class="turntable-explore" id="turntableExplore" hidden>
+                Ver seleção no catálogo
+              </button>
+            </div>
+            <div class="turntable-volume">
+              <label for="turntableVolume">Volume</label>
+              <input type="range" id="turntableVolume" min="0" max="100" step="1" value="75"
+                     aria-label="Volume do toca-discos" aria-valuetext="75%" />
+              <output id="turntableVolumeValue" for="turntableVolume">75%</output>
+            </div>
+          </div>
+        </div>
+
+        <div class="turntable-controls" role="group" aria-label="Controles do toca-discos">
+          <button type="button" class="turntable-control" id="turntablePrevious" aria-label="Item anterior">
+            <span aria-hidden="true">◀</span> Anterior
+          </button>
+          <button type="button" class="turntable-control turntable-play" id="turntablePlay"
+                  aria-label="Girar o disco" aria-pressed="false">
+            <span aria-hidden="true">▶</span> Girar
+          </button>
+          <button type="button" class="turntable-control" id="turntableNext" aria-label="Próximo item">
+            Próximo <span aria-hidden="true">▶</span>
+          </button>
+        </div>
+
+        <div class="turntable-progress">
+          <div class="turntable-progress-times" aria-hidden="true">
+            <span id="turntableCurrentTime">0:00</span>
+            <span id="turntableDuration">0:00</span>
+          </div>
+          <label class="sr-only" for="turntableProgress">Progresso da música</label>
+          <input type="range" id="turntableProgress" min="0" max="0" step="0.1" value="0"
+                 disabled aria-valuetext="Nenhuma faixa selecionada" />
+        </div>
+
+        <div class="turntable-menu-heading">
+          <span class="mono-label">FAIXAS E SELEÇÕES DO ACERVO</span>
+          <button type="button" class="turntable-menu-toggle" id="turntableMenuToggle"
+                  aria-expanded="false" aria-controls="turntableMenu">Mais opções</button>
+        </div>
+        <div class="turntable-menu" id="turntableMenu" role="menu" aria-label="Faixas e seleções musicais"></div>
+        <p class="turntable-hint">Use ← → para trocar de faixa e Enter para abrir a seção.</p>
+        <audio id="turntableMusic" preload="none" aria-label="Música selecionada no toca-discos"></audio>
+      </section>
+    </div>
+  </section>
+
+  <!-- WIDGET OFICIAL VLIBRAS -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+  <!-- PAINEL DE ACESSIBILIDADE -->
+  <div class="accessibility-container" id="accessibilityContainer">
+    <div
+      id="accessibilityPanel"
+      class="accessibility-panel"
+      aria-label="Opções de acessibilidade"
+      hidden
+    >
+      <div class="accessibility-panel-header">
+        <div>
+          <h3>Acessibilidade</h3>
+          <p>Personalize sua leitura no site.</p>
+        </div>
+        <span class="font-indicator" id="fontSizeIndicator">100%</span>
+      </div>
+
+      <div class="accessibility-options">
+        <!-- <button type="button" id="librasBtn" aria-pressed="false">
+          🤟 Tradutor em Libras
+        </button> -->
+
+        <button type="button" id="increaseFont">
+          A+ Aumentar fonte
+        </button>
+
+        <button type="button" id="decreaseFont">
+          A- Diminuir fonte
+        </button>
+
+        <button type="button" id="contrastBtn" aria-pressed="false">
+          ◐ Alto contraste
+        </button>
+
+        <button type="button" id="underlineBtn" aria-pressed="false">
+          U̲ Sublinhar links
+        </button>
+
+        <button type="button" id="resetAccessibility" class="btn-reset-acc">
+          ↺ Restaurar padrão
+        </button>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="accessibilityBtn"
+      class="accessibility-btn"
+      aria-label="Abrir opções de acessibilidade"
+      aria-expanded="false"
+      aria-controls="accessibilityPanel"
+      title="Opções de Acessibilidade"
+    >
+      <img
+        src="./images/icon_acessebilidade.png"
+        alt="Ícone de Acessibilidade"
+        class="accessibility-icon-img"
+      />
+    </button>
+  </div>
+  <!-- FIM DO PAINEL DE ACESSIBILIDADE -->
+
+  <!-- Script Externo -->
+  <script src="./2_main_cliente.js"></script>
+  <script src="./4_vitrola.js"></script>
+</body>
+</html>
