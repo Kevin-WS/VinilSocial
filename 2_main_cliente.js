@@ -483,8 +483,7 @@ function resetAllFilters() {
 
 document.getElementById("clearAllFiltersBtn").addEventListener("click", resetAllFilters);
 document.getElementById("navHomeLink").addEventListener("click", resetAllFilters);
-document.getElementById("resetFiltersBrand").addEventListener("click", (e) => {
-  e.preventDefault();
+document.getElementById("resetFiltersBrand").addEventListener("click", () => {
   resetAllFilters();
 });
 
