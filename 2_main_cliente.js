@@ -192,6 +192,8 @@ const sortSelect = document.getElementById("sortSelect");
 const navLinks = document.querySelectorAll(".nav-link[data-filter-type]");
 const curationPills = document.querySelectorAll(".pill");
 const toastNotification = document.getElementById("toastNotification");
+const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+const mainNav = document.getElementById("mainNav");
 
 /* Elementos da Seção / Aba de Contato */
 const contactSection = document.getElementById("contato");
@@ -384,6 +386,30 @@ function playSecretSearchTrack(query) {
 }
 
 /* Event Listeners */
+function setMobileMenuOpen(isOpen) {
+  mainNav.classList.toggle("is-open", isOpen);
+  mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
+  mobileMenuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"
+  );
+}
+
+mobileMenuToggle.addEventListener("click", () => {
+  setMobileMenuOpen(mobileMenuToggle.getAttribute("aria-expanded") !== "true");
+});
+
+mainNav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMobileMenuOpen(false));
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mobileMenuToggle.getAttribute("aria-expanded") === "true") {
+    setMobileMenuOpen(false);
+    mobileMenuToggle.focus();
+  }
+});
+
 navLinks.forEach((btn) => {
   btn.addEventListener("click", () => {
     navLinks.forEach((b) => b.classList.remove("active"));

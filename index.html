@@ -20,14 +20,14 @@
   <!-- Textura sutil de papel analógico -->
   <div class="paper-grain" aria-hidden="true"></div>
 
-  <!-- Barra Superior de Aviso -->
+  <!-- Barra Superior de Aviso
   <div class="top-strip" id="inicio">
     <span>CURADORIA ANALÓGICA INDEPENDENTE</span>
     <span class="separator">•</span>
     <span>SELEÇÃO DE DISCOS &amp; MÚSICAS DO ACERVO</span>
     <span class="separator">•</span>
     <span>PORTO ALEGRE, RS</span>
-  </div>
+  </div> -->
 
   <!-- Cabeçalho Principal -->
   <header class="site-header">
@@ -40,7 +40,20 @@
         </div>
       </a>
 
-      <nav class="main-nav" aria-label="Navegação principal">
+      <button
+        class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
         <a href="#inicio" class="nav-link" id="navHomeLink">Início</a>
         <a href="#catalogo" class="nav-link" id="navCatalogLink">Catálogo</a>
         <a href="#contactForm" class="nav-link" id="navContactLink">Contato</a>

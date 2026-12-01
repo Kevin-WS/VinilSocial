@@ -34,6 +34,26 @@
 
   const menuItems = [
     {
+      title: "Deu Pra Ti",
+      subtitle: "Kleiton & Kledir",
+      track: "Deu Pra Ti",
+      music: "./audios/DeuPraTi_web.mp3",
+      color: "#54768a",
+      description: "Ouça Deu Pra Ti, de Kleiton & Kledir, e explore a seleção do acervo.",
+      url: "#catalogo",
+      action: "all"
+    },
+    {
+      title: "Maria Fumaça",
+      subtitle: "Kleiton & Kledir",
+      track: "Maria Fumaça",
+      music: "./audios/MariaFuma.mp3",
+      color: "#b84a27",
+      description: "Ouça Maria Fumaça, de Kleiton & Kledir, e explore a seleção do acervo.",
+      url: "#catalogo",
+      action: "all"
+    },
+    {
       title: "Acenda o Farol",
       subtitle: "Tim Maia",
       track: "Acenda o Farol",
@@ -50,26 +70,6 @@
       music: "./audios/paixao.mp3",
       color: "#71845c",
       description: "Ouça Paixão, de Kleiton & Kledir, e explore a seleção do acervo.",
-      url: "#catalogo",
-      action: "all"
-    },
-    {
-      title: "Maria Fumaça",
-      subtitle: "Kleiton & Kledir",
-      track: "Maria Fumaça",
-      music: "./audios/MariaFuma.mp3",
-      color: "#b84a27",
-      description: "Ouça Maria Fumaça, de Kleiton & Kledir, e explore a seleção do acervo.",
-      url: "#catalogo",
-      action: "all"
-    },
-    {
-      title: "Deu Pra Ti",
-      subtitle: "Kleiton & Kledir",
-      track: "Deu Pra Ti",
-      music: "./audios/DeuPraTi_web.mp3",
-      color: "#54768a",
-      description: "Ouça Deu Pra Ti, de Kleiton & Kledir, e explore a seleção do acervo.",
       url: "#catalogo",
       action: "all"
     },
@@ -93,7 +93,7 @@
       title: "Jazz & Blues",
       subtitle: "Seleção internacional",
       track: "Flower In",
-      music: "./audios/FlowerIn_web.mp3",
+      music: "",
       color: "#54768a",
       description: "Encontre registros históricos de jazz e blues na curadoria do acervo.",
       url: "#catalogo",
