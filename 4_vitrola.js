@@ -175,6 +175,7 @@
       const number = document.createElement("span");
       const title = document.createElement("span");
       const availability = document.createElement("span");
+      const dragDisc = document.createElement("img");
 
       option.type = "button";
       option.className = "turntable-menu-item";
@@ -186,18 +187,42 @@
           ? `${item.title}: prévia de áudio disponível`
           : `${item.title}: prévia de áudio indisponível; opção de navegação do catálogo`
       );
+      option.setAttribute("draggable", "true");
       option.tabIndex = index === selectedMenuIndex ? 0 : -1;
       option.dataset.index = String(index);
       option.hidden = index >= initiallyVisibleMenuItems;
       option.style.setProperty("--item-color", item.color);
+
+      dragDisc.className = "turntable-item-disc";
+      dragDisc.src = "./images/Disco.png";
+      dragDisc.alt = "";
+      dragDisc.draggable = false;
 
       number.className = "turntable-item-number";
       number.textContent = String(index + 1).padStart(2, "0");
       title.textContent = item.title;
       availability.className = "turntable-item-availability";
       availability.textContent = item.music ? "Prévia disponível" : "Ver no catálogo";
-      option.append(number, title, availability);
+      option.append(dragDisc, number, title, availability);
       option.addEventListener("click", () => selectMenuItem(index));
+      option.addEventListener("dragstart", (event) => {
+        event.dataTransfer.effectAllowed = "copy";
+        event.dataTransfer.setData("text/plain", String(index));
+        const dragImage = document.createElement("img");
+        dragImage.src = "./images/Disco.png";
+        dragImage.className = "turntable-drag-disc";
+        document.body.appendChild(dragImage);
+        event.dataTransfer.setDragImage(dragImage, 45, 45);
+        window.setTimeout(() => dragImage.remove(), 0);
+        option.classList.add("is-dragging");
+        turntableCard.classList.add("is-drop-target");
+        turntableCard.setAttribute("aria-label", `Solte ${item.title} no toca-discos`);
+      });
+      option.addEventListener("dragend", () => {
+        option.classList.remove("is-dragging");
+        turntableCard.classList.remove("is-drop-target");
+        turntableCard.setAttribute("aria-label", "Menu interativo toca-discos");
+      });
       turntableMenu.appendChild(option);
     });
   }
@@ -467,6 +492,147 @@
   turntableMusic.addEventListener("error", () => {
     const item = menuItems[selectedMenuIndex];
     if (item.music) showAudioError(`Não foi possível carregar a faixa "${item.track}".`);
+  });
+
+  const turntableStage = document.querySelector(".turntable-stage");
+  let touchDrag = null;
+
+  function animateDiscDrop(index, startRect) {
+    const recordRect = turntableRecord.getBoundingClientRect();
+    const originRect = startRect || document.querySelector(`[data-index="${index}"]`)?.getBoundingClientRect();
+    if (!originRect) return;
+
+    const disc = document.createElement("img");
+    disc.src = "./images/Disco.png";
+    disc.className = "turntable-drop-disc";
+    document.body.appendChild(disc);
+
+    const size = 90;
+    const startX = originRect.left + originRect.width / 2 - size / 2;
+    const startY = originRect.top + originRect.height / 2 - size / 2;
+    const endX = recordRect.left + recordRect.width / 2 - size / 2;
+    const endY = recordRect.top + recordRect.height / 2 - size / 2;
+
+    disc.style.left = `${startX}px`;
+    disc.style.top = `${startY}px`;
+    turntableRecord.classList.add("is-spinning");
+    window.setTimeout(() => {
+      if (!recordIsPlaying) turntableRecord.classList.remove("is-spinning");
+    }, reducedMotionPreference.matches ? 180 : 720);
+
+    const animation = disc.animate([
+      { transform: "translate(0, 0) rotate(0deg) scale(0.72)", opacity: 1 },
+      {
+        transform: `translate(${(endX - startX) * 0.58}px, ${(endY - startY) * 0.58}px) rotate(540deg) scale(0.82)`,
+        opacity: 1,
+        offset: 0.72
+      },
+      { transform: `translate(${endX - startX}px, ${endY - startY}px) rotate(1080deg) scale(0.18)`, opacity: 0 }
+    ], {
+      duration: reducedMotionPreference.matches ? 180 : 720,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+    });
+
+    animation.finished.then(() => disc.remove()).catch(() => disc.remove());
+  }
+
+  function clearTouchDrag() {
+    if (!touchDrag) return;
+    window.clearTimeout(touchDrag.timer);
+    touchDrag.option.classList.remove("is-dragging");
+    touchDrag.ghost?.remove();
+    turntableCard.classList.remove("is-drop-target");
+    turntableCard.setAttribute("aria-label", "Menu interativo toca-discos");
+    touchDrag = null;
+  }
+
+  turntableMenu.addEventListener("dragover", (event) => {
+    event.preventDefault();
+  });
+
+  turntableStage.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+  });
+
+  turntableStage.addEventListener("dragenter", (event) => {
+    event.preventDefault();
+    turntableCard.classList.add("is-drop-target");
+  });
+
+  turntableStage.addEventListener("dragleave", (event) => {
+    if (!turntableStage.contains(event.relatedTarget)) {
+      turntableCard.classList.remove("is-drop-target");
+    }
+  });
+
+  turntableStage.addEventListener("drop", (event) => {
+    event.preventDefault();
+    const index = Number(event.dataTransfer.getData("text/plain"));
+    turntableCard.classList.remove("is-drop-target");
+    if (Number.isInteger(index) && index >= 0 && index < menuItems.length) {
+      animateDiscDrop(index);
+      selectMenuItem(index);
+      turntableMenu.querySelector(`[data-index="${index}"]`)?.focus();
+    }
+  });
+
+  turntableMenu.querySelectorAll(".turntable-menu-item").forEach((option) => {
+    option.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse") return;
+      const index = Number(option.dataset.index);
+      touchDrag = {
+        index,
+        option,
+        pointerId: event.pointerId,
+        timer: 0,
+        active: false,
+        ghost: null
+      };
+      touchDrag.timer = window.setTimeout(() => {
+        if (!touchDrag) return;
+        touchDrag.active = true;
+        option.classList.add("is-dragging");
+
+        const ghost = document.createElement("img");
+        ghost.className = "turntable-drag-ghost";
+        ghost.src = "./images/Disco.png";
+        ghost.alt = "";
+        ghost.style.width = "90px";
+        ghost.style.height = "90px";
+        document.body.appendChild(ghost);
+        touchDrag.ghost = ghost;
+        turntableCard.classList.add("is-drop-target");
+      }, 180);
+      option.setPointerCapture(event.pointerId);
+    });
+
+    option.addEventListener("pointermove", (event) => {
+      if (!touchDrag || touchDrag.pointerId !== event.pointerId || !touchDrag.active) return;
+      event.preventDefault();
+      if (touchDrag.ghost) {
+        touchDrag.ghost.style.left = `${event.clientX + 14}px`;
+        touchDrag.ghost.style.top = `${event.clientY + 14}px`;
+      }
+      const overStage = document.elementFromPoint(event.clientX, event.clientY)?.closest(".turntable-stage");
+      turntableCard.classList.toggle("is-drop-target", Boolean(overStage));
+    });
+
+    option.addEventListener("pointerup", (event) => {
+      if (!touchDrag || touchDrag.pointerId !== event.pointerId) return;
+      if (touchDrag.active) {
+        event.preventDefault();
+        const droppedOnStage = document.elementFromPoint(event.clientX, event.clientY)?.closest(".turntable-stage");
+        if (droppedOnStage) {
+          animateDiscDrop(touchDrag.index, touchDrag.option.getBoundingClientRect());
+          selectMenuItem(touchDrag.index);
+          option.focus();
+        }
+      }
+      clearTouchDrag();
+    });
+
+    option.addEventListener("pointercancel", clearTouchDrag);
   });
 
   turntableMenu.addEventListener("keydown", (event) => {

@@ -426,6 +426,7 @@
 .turntable-menu-item {
   min-width: 0;
   min-height: 48px;
+  touch-action: none;
   overflow: hidden;
   padding: 8px 6px;
   border: 1px solid #d6cbbd;
@@ -445,6 +446,30 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   pointer-events: none;
+}
+
+.turntable-menu-item {
+  position: relative;
+  padding-left: 58px;
+}
+
+.turntable-menu-item .turntable-item-disc {
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: contain;
+  transform: translateY(-50%);
+  filter: drop-shadow(2px 3px 3px rgba(0, 0, 0, 0.32));
+  pointer-events: none;
+  transition: transform 0.24s ease;
+}
+
+.turntable-menu-item:hover .turntable-item-disc,
+.turntable-menu-item[aria-checked="true"] .turntable-item-disc {
+  transform: translateY(-50%) rotate(18deg);
 }
 
 .turntable-menu-item .turntable-item-number {
@@ -467,6 +492,53 @@
   border-color: #1b1918;
   background: var(--item-color, #c88a22);
   color: #211b15;
+}
+
+.turntable-menu-item.is-dragging {
+  opacity: 0.45;
+  transform: scale(0.96);
+  cursor: grabbing;
+}
+
+.vinyl-experience .turntable-card.is-drop-target {
+  box-shadow: 0 0 0 4px rgba(184, 74, 39, 0.32), 0 24px 70px rgba(0, 0, 0, 0.48);
+}
+
+.vinyl-experience .turntable-card.is-drop-target .turntable-stage {
+  outline: 2px dashed #b84a27;
+  outline-offset: 8px;
+  border-radius: 6px;
+}
+
+.turntable-drag-ghost {
+  position: fixed;
+  z-index: 10001;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.42));
+  animation: turntable-drag-spin 1.1s linear infinite;
+  pointer-events: none;
+}
+
+.turntable-drag-disc,
+.turntable-drop-disc {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.42));
+}
+
+.turntable-drop-disc {
+  position: fixed;
+  z-index: 10002;
+}
+
+@keyframes turntable-drag-spin {
+  to { transform: rotate(360deg); }
 }
 
 .turntable-menu-item[aria-checked="true"] {
