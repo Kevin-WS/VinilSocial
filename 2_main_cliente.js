@@ -348,6 +348,36 @@ const secretSearchAudio = new Audio();
 secretSearchAudio.preload = "none";
 let secretSearchStopTimer = 0;
 let secretSearchPlaybackSequence = 0;
+let gtaViThemeTimer = 0;
+const GTA_VI_THEME_DURATION = 19 * 1000;
+
+function deactivateGtaViTheme() {
+  window.clearTimeout(gtaViThemeTimer);
+  document.body.classList.remove("theme-gta-vi");
+  try {
+    localStorage.removeItem("vsc_gta_vi_theme");
+  } catch (error) {
+    console.warn("Não foi possível remover o tema GTA VI salvo.", error);
+  }
+}
+
+function scheduleGtaViThemeEnd(expiresAt) {
+  const remainingTime = Math.max(0, expiresAt - Date.now());
+  window.clearTimeout(gtaViThemeTimer);
+  gtaViThemeTimer = window.setTimeout(deactivateGtaViTheme, remainingTime);
+}
+
+function activateGtaViTheme() {
+  const expiresAt = Date.now() + GTA_VI_THEME_DURATION;
+  document.body.classList.add("theme-gta-vi");
+  try {
+    localStorage.setItem("vsc_gta_vi_theme", String(expiresAt));
+  } catch (error) {
+    console.warn("Não foi possível salvar o tema GTA VI neste navegador.", error);
+  }
+  scheduleGtaViThemeEnd(expiresAt);
+  showToast("Furacão ativado — modo Vice neon!");
+}
 
 function playSecretSearchTrack(query) {
   const request = ++secretSearchPlaybackSequence;
@@ -357,6 +387,10 @@ function playSecretSearchTrack(query) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
   const trackPath = secretSearchTracks.get(normalizedQuery);
+
+  if (normalizedQuery === "furacao") {
+    activateGtaViTheme();
+  }
 
   window.clearTimeout(secretSearchStopTimer);
   secretSearchAudio.pause();
@@ -588,6 +622,18 @@ document.getElementById("newsletterForm").addEventListener("submit", (e) => {
 });
 
 /* Inicialização */
+try {
+  const gtaViExpiresAt = Number(localStorage.getItem("vsc_gta_vi_theme"));
+  if (Number.isFinite(gtaViExpiresAt) && gtaViExpiresAt > Date.now()) {
+    document.body.classList.add("theme-gta-vi");
+    scheduleGtaViThemeEnd(gtaViExpiresAt);
+  } else {
+    localStorage.removeItem("vsc_gta_vi_theme");
+  }
+} catch (error) {
+  console.warn("Não foi possível carregar o tema GTA VI salvo.", error);
+}
+
 renderCatalog();
 
 

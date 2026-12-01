@@ -34,6 +34,44 @@
   --font-mono: "Space Mono", monospace;
 }
 
+body.theme-gta-vi {
+  --bg-paper: #f8d8eb;
+  --bg-surface: #d9eff7;
+  --bg-card: #fff0f7;
+  --bg-dark: #24104b;
+  --bg-dark-soft: #4a237c;
+
+  --ink-primary: #24104b;
+  --ink-secondary: #704177;
+  --ink-muted: #9b719e;
+  --ink-inverse: #fff8fb;
+
+  --accent-rust: #ff3aa7;
+  --accent-rust-hover: #d91e86;
+  --accent-mustard: #ffcf57;
+  --accent-olive: #27c5b8;
+
+  --border-color: #b878b7;
+  --border-strong: #24104b;
+  --shadow-card: 4px 4px 0px rgba(36, 16, 75, 0.12);
+  --shadow-hover: 6px 6px 0px rgba(36, 16, 75, 0.22);
+}
+
+body.theme-gta-vi,
+body.theme-gta-vi * {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.55s;
+  transition-timing-function: ease;
+}
+
+body.theme-gta-vi .paper-grain {
+  opacity: 0.055;
+  background-image:
+    linear-gradient(135deg, rgba(255, 58, 167, 0.16), rgba(39, 197, 184, 0.12)),
+    radial-gradient(#24104b 0.75px, transparent 0.75px);
+  background-size: 100% 100%, 4px 4px;
+}
+
 *,
 *::before,
 *::after {
