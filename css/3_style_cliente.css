@@ -72,6 +72,22 @@ body.theme-gta-vi .paper-grain {
   background-size: 100% 100%, 4px 4px;
 }
 
+body.theme-gta-vi,
+body.theme-gta-vi * {
+  cursor: url("../images/ArrowFarCursor.png") 0 0, auto !important;
+}
+
+body.theme-gta-vi a,
+body.theme-gta-vi button,
+body.theme-gta-vi select,
+body.theme-gta-vi [role="button"],
+body.theme-gta-vi input[type="button"],
+body.theme-gta-vi input[type="submit"],
+body.theme-gta-vi input[type="reset"],
+body.theme-gta-vi label[for] {
+  cursor: url("../images/ArrowCursor.png") 0 0, pointer !important;
+}
+
 *,
 *::before,
 *::after {
@@ -712,6 +728,44 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
   gap: 26px;
+}
+
+.catalog-expand-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.catalog-expand-btn {
+  min-width: 220px;
+  padding: 12px 18px;
+  border: 1px solid var(--ink-primary);
+  border-radius: 3px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--border-strong);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.catalog-expand-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--border-strong);
+  background: var(--bg-card);
+}
+
+.catalog-expand-btn:focus-visible {
+  outline: 3px solid var(--amber-accent);
+  outline-offset: 3px;
+}
+
+.record-card[hidden] {
+  display: none;
 }
 
 .record-card {

@@ -4,172 +4,424 @@
 
 const CATALOG_DATA = [
   {
-    id: "milton-01",
-    title: "As Músicas de Milton Nascimento",
-    artist: "Milton Nascimento",
-    highlights: "Clássicos da MPB • Seleção do acervo",
+    id: "ipanema-01",
+    title: "Garota de Ipanema",
+    artist: "Tom Jobim e Vinicius de Moraes",
+    highlights: "Bossa nova clássica • Seleção do acervo",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1962",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #2d4739 0%, #1d2e25 100%)",
+    labelColor: "#c88a22"
+  },
+  {
+    id: "mas-que-nada-02",
+    title: "Mas que Nada",
+    artist: "Jorge Ben Jor",
+    highlights: "Samba e MPB • Seleção do acervo",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1963",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #8c3b2b 0%, #4f1f16 100%)",
+    labelColor: "#e6b85c"
+  },
+  {
+    id: "aguas-de-marco-03",
+    title: "Águas de Março",
+    artist: "Elis Regina e Tom Jobim",
+    highlights: "MPB clássica • Gravação de 1974",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1974",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #284b63 0%, #152938 100%)",
+    labelColor: "#d96b43"
+  },
+  {
+    id: "construcao-04",
+    title: "Construção",
+    artist: "Chico Buarque",
+    highlights: "MPB autoral • Seleção do acervo",
+    condition: "usado",
+    grading: "NM",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1971",
+    featured: false,
+    coverBg: "linear-gradient(135deg, #4a3525 0%, #261a11 100%)",
+    labelColor: "#c88a22"
+  },
+  {
+    id: "deu-pra-ti-05",
+    title: "Deu Pra Ti",
+    artist: "Kleiton & Kledir",
+    highlights: "Pop gaúcho dos anos 80",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "anos-80",
+    year: "1981",
+    featured: false,
+    coverBg: "linear-gradient(135deg, #6b2d2d 0%, #331313 100%)",
+    labelColor: "#e3c578"
+  },
+  {
+    id: "chega-de-saudade-06",
+    title: "Chega de Saudade",
+    artist: "João Gilberto",
+    highlights: "Bossa nova • Gravação de 1958",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1958",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #a64b2a 0%, #5e2714 100%)",
+    labelColor: "#f2c14e"
+  },
+  {
+    id: "como-nossos-pais-07",
+    title: "Como Nossos Pais",
+    artist: "Elis Regina",
+    highlights: "Composta por Belchior • MPB",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1976",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #3b5249 0%, #1f2d28 100%)",
+    labelColor: "#d9822b"
+  },
+  {
+    id: "aquarela-brasil-08",
+    title: "Aquarela do Brasil",
+    artist: "Ary Barroso",
+    highlights: "Clássica gravação de Francisco Alves • 1939",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1939",
+    featured: false,
+    coverBg: "linear-gradient(135deg, #9e6b21 0%, #57380c 100%)",
+    labelColor: "#e05a36"
+  },
+  {
+    id: "rosas-nao-falam-09",
+    title: "As Rosas Não Falam",
+    artist: "Cartola",
+    highlights: "Samba e choro • Seleção do acervo",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1976",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #5c4738 0%, #2e221a 100%)",
+    labelColor: "#d49b35"
+  },
+  {
+    id: "azul-cor-mar-10",
+    title: "Azul da Cor do Mar",
+    artist: "Tim Maia",
+    highlights: "Soul brasileiro • Seleção do acervo",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1970",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #7a2e4d 0%, #3d1425 100%)",
+    labelColor: "#e6b85c"
+  },
+  {
+    id: "detalhes-11",
+    title: "Detalhes",
+    artist: "Roberto Carlos",
+    highlights: "MPB romântica • Seleção do acervo",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1971",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #35584c 0%, #1b3029 100%)",
+    labelColor: "#c88a22"
+  },
+  {
+    id: "sampa-12",
+    title: "Sampa",
+    artist: "Caetano Veloso",
+    highlights: "MPB autoral • Homenagem à cidade de São Paulo",
     condition: "usado",
     grading: "VG+",
     origin: "brasil",
     curator: "brasil",
     year: "1978",
     featured: true,
-    coverBg: "linear-gradient(135deg, #2d4739 0%, #1d2e25 100%)",
-    labelColor: "#c88a22"
+    coverBg: "linear-gradient(135deg, #8a2424 0%, #420f0f 100%)",
+    labelColor: "#e3b341"
   },
   {
-    id: "nara-02",
-    title: "Com Açúcar, Com Afeto",
-    artist: "Nara Leão",
-    highlights: "Repertório autoral e canções brasileiras",
+    id: "paixao-13",
+    title: "Paixão",
+    artist: "Kleiton & Kledir",
+    highlights: "Pop gaúcho • Anos 80",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "anos-80",
+    year: "1981",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #507b70 0%, #25483f 100%)",
+    labelColor: "#d96b43"
+  },
+  {
+    id: "preta-pretinha-14",
+    title: "Preta Pretinha",
+    artist: "Novos Baianos",
+    highlights: "MPB e samba-rock • Seleção do acervo",
     condition: "usado",
     grading: "VG+",
     origin: "brasil",
     curator: "brasil",
-    year: "1980",
+    year: "1972",
     featured: true,
-    coverBg: "linear-gradient(135deg, #8c3b2b 0%, #4f1f16 100%)",
+    coverBg: "linear-gradient(135deg, #a64b2a 0%, #63301c 100%)",
     labelColor: "#e6b85c"
   },
   {
-    id: "lulu-03",
-    title: "Independence",
-    artist: "Lulu Santos",
-    highlights: "Pop nacional dos anos 80",
+    id: "carinhoso-15",
+    title: "Carinhoso",
+    artist: "Pixinguinha e João de Barro",
+    highlights: "Choro clássico • Composição de 1917",
     condition: "usado",
-    grading: "VG",
+    grading: "VG+",
     origin: "brasil",
-    curator: "anos-80",
-    year: "1987",
-    featured: true,
-    coverBg: "linear-gradient(135deg, #284b63 0%, #152938 100%)",
-    labelColor: "#d96b43"
-  },
-  {
-    id: "bessie-04",
-    title: "The World's Greatest Blues Singer",
-    artist: "Bessie Smith",
-    highlights: "Registro histórico do blues clássico",
-    condition: "usado",
-    grading: "NM",
-    origin: "mundo",
-    curator: "jazz-blues",
-    year: "1970",
+    curator: "brasil",
+    year: "1917",
     featured: false,
-    coverBg: "linear-gradient(135deg, #4a3525 0%, #261a11 100%)",
+    coverBg: "linear-gradient(135deg, #78523a 0%, #3d2a1d 100%)",
     labelColor: "#c88a22"
   },
   {
-    id: "brubeck-05",
-    title: "Jackpot!",
-    artist: "Dave Brubeck Quartet",
-    highlights: "Jazz instrumental em vinil",
+    id: "aquele-abraco-16",
+    title: "Aquele Abraço",
+    artist: "Gilberto Gil",
+    highlights: "Samba e MPB • Gravação de 1969",
     condition: "usado",
     grading: "VG+",
-    origin: "mundo",
-    curator: "jazz-blues",
-    year: "1968",
-    featured: false,
-    coverBg: "linear-gradient(135deg, #6b2d2d 0%, #331313 100%)",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1969",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #b26735 0%, #63381f 100%)",
+    labelColor: "#e6b85c"
+  },
+  {
+    id: "mundo-moinho-17",
+    title: "O Mundo É um Moinho",
+    artist: "Cartola",
+    highlights: "Samba clássico • Seleção do acervo",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1976",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #4b6b63 0%, #263d37 100%)",
+    labelColor: "#d49b35"
+  },
+  {
+    id: "flor-de-lis-18",
+    title: "Flor de Lis",
+    artist: "Djavan",
+    highlights: "MPB e balanço nordestino • Gravação de 1976",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1976",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #73495f 0%, #3d2633 100%)",
     labelColor: "#e3c578"
   },
   {
-    id: "siba-06",
-    title: "Máquina de Fazer Festa (Lacrado)",
-    artist: "Siba",
-    highlights: "Canções contemporâneas • Edição lacrada",
-    condition: "novo",
-    grading: "MINT",
+    id: "taj-mahal-19",
+    title: "Taj Mahal",
+    artist: "Jorge Ben Jor",
+    highlights: "Samba e funk nacional • Seleção do acervo",
+    condition: "usado",
+    grading: "VG+",
     origin: "brasil",
-    curator: "novos",
-    year: "2023",
-    featured: true,
-    coverBg: "linear-gradient(135deg, #a64b2a 0%, #5e2714 100%)",
+    curator: "brasil",
+    year: "1972",
+    featured: false,
+    coverBg: "linear-gradient(135deg, #b05d32 0%, #642f1b 100%)",
     labelColor: "#f2c14e"
   },
   {
-    id: "anelis-07",
-    title: "Sal (Lacrado)",
-    artist: "Anelis Assumpção",
-    highlights: "Faixas autorais • Edição lacrada",
-    condition: "novo",
-    grading: "MINT",
+    id: "emocoes-20",
+    title: "Emoções",
+    artist: "Roberto Carlos",
+    highlights: "MPB romântica • Gravação de 1981",
+    condition: "usado",
+    grading: "VG+",
     origin: "brasil",
-    curator: "novos",
-    year: "2022",
+    curator: "anos-80",
+    year: "1981",
     featured: true,
-    coverBg: "linear-gradient(135deg, #3b5249 0%, #1f2d28 100%)",
-    labelColor: "#d9822b"
+    coverBg: "linear-gradient(135deg, #2d5b77 0%, #173244 100%)",
+    labelColor: "#e6b85c"
   },
   {
-    id: "dodo-08",
-    title: "Incendiou o Brasil",
-    artist: "Trio Elétrico Dodô & Osmar",
-    highlights: "Música instrumental brasileira",
+    id: "bebado-equilibrista-21",
+    title: "O Bêbado e a Equilibrista",
+    artist: "Elis Regina",
+    highlights: "MPB autoral • Gravação de 1979",
     condition: "usado",
     grading: "VG+",
     origin: "brasil",
     curator: "brasil",
     year: "1979",
-    featured: false,
-    coverBg: "linear-gradient(135deg, #9e6b21 0%, #57380c 100%)",
-    labelColor: "#e05a36"
-  },
-  {
-    id: "dylan-09",
-    title: "Nashville Skyline",
-    artist: "Bob Dylan",
-    highlights: "Folk & country em prensagem analógica",
-    condition: "usado",
-    grading: "VG+",
-    origin: "mundo",
-    curator: "jazz-blues",
-    year: "1969",
     featured: true,
-    coverBg: "linear-gradient(135deg, #5c4738 0%, #2e221a 100%)",
-    labelColor: "#d49b35"
+    coverBg: "linear-gradient(135deg, #845f36 0%, #49321f 100%)",
+    labelColor: "#d96b43"
   },
   {
-    id: "roxette-10",
-    title: "Joyride",
-    artist: "Roxette",
-    highlights: "Pop internacional em LP",
-    condition: "usado",
-    grading: "VG+",
-    origin: "mundo",
-    curator: "anos-80",
-    year: "1991",
-    featured: true,
-    coverBg: "linear-gradient(135deg, #7a2e4d 0%, #3d1425 100%)",
-    labelColor: "#e6b85c"
-  },
-  {
-    id: "kleiton-11",
-    title: "Kleiton e Kledir",
-    artist: "Kleiton & Kledir",
-    highlights: "Canções gaúchas e MPB",
+    id: "sangue-latino-22",
+    title: "Sangue Latino",
+    artist: "Secos & Molhados",
+    highlights: "Rock progressivo brasileiro • Gravação de 1973",
     condition: "usado",
     grading: "VG+",
     origin: "brasil",
     curator: "brasil",
-    year: "1981",
+    year: "1973",
     featured: true,
-    coverBg: "linear-gradient(135deg, #35584c 0%, #1b3029 100%)",
+    coverBg: "linear-gradient(135deg, #8b302e 0%, #481818 100%)",
+    labelColor: "#e3b341"
+  },
+  {
+    id: "brasil-pandeiro-23",
+    title: "Brasil Pandeiro",
+    artist: "Novos Baianos",
+    highlights: "Composta por Assis Valente • Gravação de 1972",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1972",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #6d8a3d 0%, #35451f 100%)",
+    labelColor: "#f2c14e"
+  },
+  {
+    id: "travessia-24",
+    title: "Travessia",
+    artist: "Milton Nascimento",
+    highlights: "MPB clássica • Gravação de 1967",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1967",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #35647a 0%, #1d3947 100%)",
     labelColor: "#c88a22"
   },
   {
-    id: "stones-12",
-    title: "Dirty Work",
-    artist: "The Rolling Stones",
-    highlights: "Rock clássico em LP",
+    id: "tico-tico-fuba-25",
+    title: "Tico-Tico no Fubá",
+    artist: "Zequinha de Abreu",
+    highlights: "Choro clássico • Composição de 1917",
     condition: "usado",
     grading: "VG+",
-    origin: "mundo",
-    curator: "anos-80",
-    year: "1986",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1917",
+    featured: false,
+    coverBg: "linear-gradient(135deg, #9d7433 0%, #573f1c 100%)",
+    labelColor: "#e3c578"
+  },
+  {
+    id: "desafinado-26",
+    title: "Desafinado",
+    artist: "João Gilberto",
+    highlights: "Bossa nova • Gravação de 1958",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1958",
+    featured: false,
+    coverBg: "linear-gradient(135deg, #476979 0%, #263e49 100%)",
+    labelColor: "#d49b35"
+  },
+  {
+    id: "o-vira-27",
+    title: "O Vira",
+    artist: "Secos & Molhados",
+    highlights: "Rock brasileiro • Gravação de 1973",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1973",
+    featured: false,
+    coverBg: "linear-gradient(135deg, #7a3545 0%, #401d27 100%)",
+    labelColor: "#e05a36"
+  },
+  {
+    id: "preciso-me-encontrar-28",
+    title: "Preciso Me Encontrar",
+    artist: "Cartola",
+    highlights: "Composta por Candeia • Samba clássico",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1976",
     featured: true,
-    coverBg: "linear-gradient(135deg, #8a2424 0%, #420f0f 100%)",
-    labelColor: "#e3b341"
+    coverBg: "linear-gradient(135deg, #675b47 0%, #383226 100%)",
+    labelColor: "#e6b85c"
+  },
+  {
+    id: "ando-meio-desligado-29",
+    title: "Ando Meio Desligado",
+    artist: "Os Mutantes",
+    highlights: "Psicodelia e tropicalismo • Gravação de 1970",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1970",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #6c4b82 0%, #3b2950 100%)",
+    labelColor: "#d96b43"
+  },
+  {
+    id: "voce-30",
+    title: "Você",
+    artist: "Tim Maia",
+    highlights: "Soul brasileiro • Gravação de 1971",
+    condition: "usado",
+    grading: "VG+",
+    origin: "brasil",
+    curator: "brasil",
+    year: "1971",
+    featured: true,
+    coverBg: "linear-gradient(135deg, #af702e 0%, #62401b 100%)",
+    labelColor: "#f2c14e"
   }
 ];
 
@@ -178,7 +430,8 @@ const state = {
   filterValue: "all",
   curator: "all",
   search: "",
-  sort: "featured"
+  sort: "featured",
+  catalogExpanded: false
 };
 
 /* Elementos do DOM */
@@ -189,6 +442,7 @@ const emptyState = document.getElementById("emptyState");
 const searchInput = document.getElementById("searchInput");
 const searchForm = document.getElementById("searchForm");
 const sortSelect = document.getElementById("sortSelect");
+const catalogExpandBtn = document.getElementById("catalogExpandBtn");
 const navLinks = document.querySelectorAll(".nav-link[data-filter-type]");
 const curationPills = document.querySelectorAll(".pill");
 const toastNotification = document.getElementById("toastNotification");
@@ -251,6 +505,7 @@ function renderCatalog() {
   }`;
 
   if (records.length === 0) {
+    catalogExpandBtn.hidden = true;
     emptyState.classList.remove("hidden");
     return;
   }
@@ -304,6 +559,27 @@ function renderCatalog() {
 
     recordsGrid.appendChild(card);
   });
+
+  const gridColumns = getComputedStyle(recordsGrid)
+    .gridTemplateColumns
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const visibleLimit = gridColumns * 2;
+  const cards = Array.from(recordsGrid.querySelectorAll(".record-card"));
+
+  cards.forEach((card, index) => {
+    card.hidden = !state.catalogExpanded && index >= visibleLimit;
+  });
+
+  if (records.length <= visibleLimit) {
+    catalogExpandBtn.hidden = true;
+  } else {
+    catalogExpandBtn.hidden = false;
+    catalogExpandBtn.setAttribute("aria-expanded", String(state.catalogExpanded));
+    catalogExpandBtn.textContent = state.catalogExpanded
+      ? "Recolher catálogo"
+      : `Expandir catálogo (${records.length - visibleLimit} títulos)`;
+  }
 }
 
 /* Direcionamento dos botões para a aba/seção de Contato */
@@ -459,6 +735,7 @@ navLinks.forEach((btn) => {
     catalogHeading.textContent =
       btn.textContent === "Vitrine" ? "Todos os Discos em Vitrine" : btn.textContent;
 
+    state.catalogExpanded = false;
     renderCatalog();
   });
 });
@@ -485,12 +762,14 @@ curationPills.forEach((pill) => {
         ? "Todos os Discos em Vitrine"
         : pill.textContent;
 
+    state.catalogExpanded = false;
     renderCatalog();
   });
 });
 
 searchInput.addEventListener("input", (e) => {
   state.search = e.target.value;
+  state.catalogExpanded = false;
   renderCatalog();
 });
 
@@ -507,6 +786,23 @@ searchForm.addEventListener("submit", (event) => {
 sortSelect.addEventListener("change", (e) => {
   state.sort = e.target.value;
   renderCatalog();
+});
+
+catalogExpandBtn.addEventListener("click", () => {
+  state.catalogExpanded = !state.catalogExpanded;
+  renderCatalog();
+
+  if (!state.catalogExpanded) {
+    document.getElementById("catalogo").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+});
+
+window.addEventListener("resize", () => {
+  window.clearTimeout(window.vscCatalogResizeTimer);
+  window.vscCatalogResizeTimer = window.setTimeout(renderCatalog, 150);
 });
 
 function resetAllFilters() {
