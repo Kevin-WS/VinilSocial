@@ -387,8 +387,9 @@ function playSecretSearchTrack(query) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
   const trackPath = secretSearchTracks.get(normalizedQuery);
+  const isFuracaoSecret = normalizedQuery === "furacao";
 
-  if (normalizedQuery === "furacao") {
+  if (isFuracaoSecret) {
     activateGtaViTheme();
   }
 
@@ -396,7 +397,7 @@ function playSecretSearchTrack(query) {
   secretSearchAudio.pause();
   if (!trackPath) {
     secretSearchAudio.removeAttribute("src");
-    return;
+    return isFuracaoSecret;
   }
 
   secretSearchAudio.src = trackPath;
@@ -417,6 +418,7 @@ function playSecretSearchTrack(query) {
   } else {
     stopAfterNineteenSeconds();
   }
+  return isFuracaoSecret;
 }
 
 /* Event Listeners */
@@ -494,8 +496,12 @@ searchInput.addEventListener("input", (e) => {
 
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  playSecretSearchTrack(searchInput.value);
-  document.getElementById("catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
+  const isFuracaoSecret = playSecretSearchTrack(searchInput.value);
+  if (isFuracaoSecret) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 });
 
 sortSelect.addEventListener("change", (e) => {
