@@ -622,7 +622,7 @@ const secretSearchTracks = new Map([
 ]);
 const secretSearchAudio = new Audio();
 secretSearchAudio.preload = "none";
-secretSearchAudio.volume = 0.1;
+secretSearchAudio.volume = 0.3;
 let secretSearchStopTimer = 0;
 let secretSearchPlaybackSequence = 0;
 let gtaViThemeTimer = 0;
