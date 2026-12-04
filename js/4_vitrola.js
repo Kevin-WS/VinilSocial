@@ -73,6 +73,46 @@
       url: "#catalogo",
       action: "all"
     },
+    {
+      title: "Construção",
+      subtitle: "Chico Buarque",
+      track: "Construção",
+      music: "./audios/Construcao.mp3",
+      color: "#54768a",
+      description: "Ouça Construção, de Chico Buarque, e explore a seleção do acervo.",
+      url: "#catalogo",
+      action: "all"
+    },
+    {
+      title: "Expresso 2222",
+      subtitle: "Gilberto Gil",
+      track: "Expresso 2222",
+      music: "./audios/Expresso.mp3",
+      color: "#71845c",
+      description: "Ouça Expresso 2222, de Gilberto Gil, e explore a seleção do acervo.",
+      url: "#catalogo",
+      action: "all"
+    },
+    {
+      title: "Clube da Esquina",
+      subtitle: "Milton Nascimento & Lô Borges",
+      track: "Clube da Esquina",
+      music: "./audios/ClubeDaEsquina.mp3",
+      color: "#b84a27",
+      description: "Ouça Clube da Esquina, de Milton Nascimento e Lô Borges, e explore a seleção do acervo.",
+      url: "#catalogo",
+      action: "all"
+    },
+    {
+      title: "O Vira",
+      subtitle: "Secos & Molhados",
+      track: "O Vira",
+      music: "./audios/ovira.mp3",
+      color: "#c88a22",
+      description: "Ouça O Vira, de Secos & Molhados, e explore a seleção do acervo.",
+      url: "#catalogo",
+      action: "all"
+    },
     ...featuredAlbums.map((album) => ({
       title: album.title,
       subtitle: `${album.artist} • ${album.year}`,

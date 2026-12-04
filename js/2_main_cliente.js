@@ -824,8 +824,7 @@ document.getElementById("resetFiltersBrand").addEventListener("click", () => {
   resetAllFilters();
 });
 
-// Mude para false para desativar o som global dos botões.
-const BUTTON_CLICK_SOUND_ENABLED = true;
+let buttonClickSoundEnabled = true;
 const ButtonAudioContext = window.AudioContext || window.webkitAudioContext;
 let buttonAudioContext = null;
 
@@ -867,11 +866,12 @@ function playButtonClickSound() {
 
 document.addEventListener("click", (event) => {
   if (
-    BUTTON_CLICK_SOUND_ENABLED &&
+    buttonClickSoundEnabled &&
     event.target instanceof Element &&
     event.target.closest(
       'button, a[href], [role="button"], input[type="button"], input[type="submit"], input[type="reset"]'
-    )
+    ) &&
+    !event.target.closest("#buttonSoundToggle")
   ) {
     playButtonClickSound();
   }
@@ -952,12 +952,19 @@ const librasBtn = document.getElementById("librasBtn");
 const increaseFont = document.getElementById("increaseFont");
 const decreaseFont = document.getElementById("decreaseFont");
 const contrastBtn = document.getElementById("contrastBtn");
+const buttonSoundToggle = document.getElementById("buttonSoundToggle");
 const underlineBtn = document.getElementById("underlineBtn");
 const resetAccessibility = document.getElementById("resetAccessibility");
 const fontSizeIndicator = document.getElementById("fontSizeIndicator");
 
 const BASE_FONT_SIZE = 90;
 let fontSize = BASE_FONT_SIZE;
+
+function setButtonClickSoundEnabled(enabled) {
+  buttonClickSoundEnabled = enabled;
+  buttonSoundToggle.setAttribute("aria-pressed", String(enabled));
+  buttonSoundToggle.textContent = `Som dos botões: ${enabled ? "ativado" : "desativado"}`;
+}
 
 function updateFontIndicator() {
   const percent = Math.round((fontSize / BASE_FONT_SIZE) * 100);
@@ -1038,6 +1045,10 @@ contrastBtn.addEventListener("click", () => {
   contrastBtn.setAttribute("aria-pressed", String(active));
 });
 
+buttonSoundToggle.addEventListener("click", () => {
+  setButtonClickSoundEnabled(!buttonClickSoundEnabled);
+});
+
 // Sublinhar links
 underlineBtn.addEventListener("click", () => {
   const active = document.body.classList.toggle("links-sublinhados");
@@ -1055,6 +1066,7 @@ resetAccessibility.addEventListener("click", () => {
 
   contrastBtn.setAttribute("aria-pressed", "false");
   underlineBtn.setAttribute("aria-pressed", "false");
+  setButtonClickSoundEnabled(true);
   if (librasBtn) {
     librasBtn.setAttribute("aria-pressed", "false");
   }
