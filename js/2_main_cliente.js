@@ -941,7 +941,7 @@ renderCatalog();
 
 
 /* =================================
-   FUNCIONALIDADES DE ACESSIBILIDADE & LIBRAS
+   FUNCIONALIDADES DE ACESSIBILIDADE, MODO ESCURO & ALTO CONTRASTE
 ================================= */
 
 const accessibilityContainer = document.getElementById("accessibilityContainer");
@@ -949,6 +949,7 @@ const accessibilityBtn = document.getElementById("accessibilityBtn");
 const accessibilityPanel = document.getElementById("accessibilityPanel");
 
 const librasBtn = document.getElementById("librasBtn");
+const darkModeBtn = document.getElementById("darkModeBtn");
 const increaseFont = document.getElementById("increaseFont");
 const decreaseFont = document.getElementById("decreaseFont");
 const contrastBtn = document.getElementById("contrastBtn");
@@ -959,6 +960,34 @@ const fontSizeIndicator = document.getElementById("fontSizeIndicator");
 
 const BASE_FONT_SIZE = 90;
 let fontSize = BASE_FONT_SIZE;
+const THEME_STORAGE_KEY = "vsc_visual_theme";
+
+function applyVisualTheme(theme) {
+  document.body.classList.remove("modo-escuro", "alto-contraste");
+
+  if (theme === "dark") {
+    document.body.classList.add("modo-escuro");
+  } else if (theme === "high-contrast") {
+    document.body.classList.add("alto-contraste");
+  }
+
+  if (darkModeBtn) {
+    darkModeBtn.setAttribute("aria-pressed", String(theme === "dark"));
+  }
+  if (contrastBtn) {
+    contrastBtn.setAttribute("aria-pressed", String(theme === "high-contrast"));
+  }
+
+  try {
+    if (theme === "default") {
+      localStorage.removeItem(THEME_STORAGE_KEY);
+    } else {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    }
+  } catch (error) {
+    console.warn("Não foi possível salvar a preferência de tema.", error);
+  }
+}
 
 function setButtonClickSoundEnabled(enabled) {
   buttonClickSoundEnabled = enabled;
@@ -1021,6 +1050,22 @@ if (librasBtn) {
   });
 }
 
+// Alternar Modo Escuro (Audiófilo Noturno)
+if (darkModeBtn) {
+  darkModeBtn.addEventListener("click", () => {
+    const isDark = document.body.classList.contains("modo-escuro");
+    applyVisualTheme(isDark ? "default" : "dark");
+    showToast(isDark ? "Modo escuro desativado." : "Modo escuro ativado.");
+  });
+}
+
+// Alternar Alto Contraste (WCAG AAA)
+contrastBtn.addEventListener("click", () => {
+  const isHighContrast = document.body.classList.contains("alto-contraste");
+  applyVisualTheme(isHighContrast ? "default" : "high-contrast");
+  showToast(isHighContrast ? "Alto contraste desativado." : "Alto contraste ativado.");
+});
+
 // Aumentar fonte
 increaseFont.addEventListener("click", () => {
   if (fontSize < 135) {
@@ -1039,12 +1084,6 @@ decreaseFont.addEventListener("click", () => {
   }
 });
 
-// Ativar alto contraste
-contrastBtn.addEventListener("click", () => {
-  const active = document.body.classList.toggle("alto-contraste");
-  contrastBtn.setAttribute("aria-pressed", String(active));
-});
-
 buttonSoundToggle.addEventListener("click", () => {
   setButtonClickSoundEnabled(!buttonClickSoundEnabled);
 });
@@ -1061,10 +1100,9 @@ resetAccessibility.addEventListener("click", () => {
   document.documentElement.style.fontSize = "";
   updateFontIndicator();
 
-  document.body.classList.remove("alto-contraste");
+  applyVisualTheme("default");
   document.body.classList.remove("links-sublinhados");
 
-  contrastBtn.setAttribute("aria-pressed", "false");
   underlineBtn.setAttribute("aria-pressed", "false");
   setButtonClickSoundEnabled(true);
   if (librasBtn) {
@@ -1073,5 +1111,15 @@ resetAccessibility.addEventListener("click", () => {
 
   showToast("Configurações de acessibilidade restauradas.");
 });
+
+// Restaurar tema salvo no navegador
+try {
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  if (savedTheme === "dark" || savedTheme === "high-contrast") {
+    applyVisualTheme(savedTheme);
+  }
+} catch (error) {
+  console.warn("Não foi possível carregar o tema salvo.", error);
+}
 
 updateFontIndicator();

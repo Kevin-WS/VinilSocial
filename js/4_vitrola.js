@@ -1,161 +1,59 @@
 (() => {
   "use strict";
 
-  const curatorLabels = {
-    brasil: "Brasil",
-    "jazz-blues": "Jazz & Blues",
-    "anos-80": "Anos 80 & Pop Rock",
-    novos: "Lançamentos"
-  };
-
-  const featuredAlbums = [
-    { title: "Construção", artist: "Chico Buarque", year: "1971" },
-    { title: "Clube da Esquina", artist: "Milton Nascimento & Lô Borges", year: "1972" },
-    { title: "Acabou Chorare", artist: "Novos Baianos", year: "1972" },
-    { title: "Transa", artist: "Caetano Veloso", year: "1972" },
-    { title: "Expresso 2222", artist: "Gilberto Gil", year: "1972" },
-    { title: "Elis & Tom", artist: "Elis Regina & Antônio Carlos Jobim", year: "1974" },
-    { title: "Alucinação", artist: "Belchior", year: "1976" },
-    { title: "Chega de Saudade", artist: "João Gilberto", year: "1959" },
-    { title: "Getz/Gilberto", artist: "Stan Getz & João Gilberto", year: "1964" },
-    {
-      title: "Cartola",
-      artist: "Cartola",
-      year: "1976",
-      note: "O famoso disco da capa verde e rosa."
-    },
-    { title: "Coisas", artist: "Moacir Santos", year: "1965" },
-    { title: "Os Mutantes", artist: "Os Mutantes", year: "1968" },
-    { title: "Tim Maia Racional, Vol. 1", artist: "Tim Maia", year: "1975" },
-    { title: "Secos & Molhados", artist: "Secos & Molhados", year: "1973" },
-    { title: "A Tábua de Esmeralda", artist: "Jorge Ben", year: "1974" },
-    { title: "Krishnanda", artist: "Pedro Santos", year: "1968" }
+  const tracks = [
+    { title: "Deu Pra Ti", artist: "Kleiton & Kledir", file: "DeuPraTi_web (1).mp3" },
+    { title: "A Loba", artist: "Seleção da Vitrola", file: "Loba.mp3" },
+    { title: "Acenda o Farol", artist: "Tim Maia", file: "AcendaFarol.mp3" },
+    { title: "Maria Fumaça", artist: "Kleiton & Kledir", file: "MariaFuma.mp3" },
+    { title: "Clube da Esquina", artist: "Milton Nascimento & Lô Borges", file: "ClubeDaEsquina.mp3" },
+    { title: "Construção", artist: "Chico Buarque", file: "Construcao.mp3" },
+    { title: "Expresso 2222", artist: "Gilberto Gil", file: "Expresso.mp3" },
+    { title: "O Vira (segunda gravação)", artist: "Secos & Molhados", file: "ovira.mp3" },
+    { title: "A Minha Menina", artist: "Os Mutantes", file: "A_Minha_Menina-Os_Mutantes.mp3" },
+    { title: "Acabou Chorare", artist: "Novos Baianos", file: "Acabou_chorare-Novos Baianos.mp3" },
+    { title: "Águas de Março", artist: "Elis Regina & Tom Jobim", file: "Águas_De_Março-elis_e_tom.mp3" },
+    { title: "Alucinação", artist: "Belchior", file: "Alucinacao-Belchuir.mp3" },
+    { title: "Ando Meio Desligado", artist: "Os Mutantes", file: "Ando_Meio_Desligado-Os_Mutantes.mp3" },
+    { title: "Aquele Abraço", artist: "Gilberto Gil", file: "Aquele_abraco-Gilberto_Gil.mp3" },
+    { title: "Azul da Cor do Mar", artist: "Tim Maia", file: "Azul_Da_Cor_Do_Mar-Tim_Maia.mp3" },
+    { title: "Carinhoso", artist: "Pixinguinha", file: "Carinhoso-Pixinguinha.mp3" },
+    { title: "O Mundo é um Moinho", artist: "Cartola", file: "Cartola- O_Mundo_É_Um_Moinho.mp3" },
+    { title: "Preciso Me Encontrar", artist: "Cartola", file: "Cartola-Preciso_Me_Encontrar.mp3" },
+    { title: "Chega de Saudade", artist: "João Gilberto", file: "Chega_de_Saudade-Joao_Gilberto.mp3" },
+    { title: "Coisas", artist: "Moacir dos Santos", file: "Coisas-Moacir_Dos_Santos.mp3" },
+    { title: "Desafinado", artist: "João Gilberto", file: "Desafinado-João_Gilberto.mp3" },
+    { title: "Detalhes", artist: "Roberto Carlos", file: "Detalhes-Roberto_Carlos.mp3" },
+    { title: "Minha", artist: "Cartola", file: "Minha-Cartola.mp3" },
+    { title: "Nostalgia", artist: "Caetano Veloso", file: "Nostalgia-Caetano_Veloso.mp3" },
+    { title: "Brasil Pandeiro", artist: "Novos Baianos", file: "Novos_Baianos-Brasil_Pandeiro.mp3" },
+    { title: "Preta Pretinha", artist: "Novos Baianos", file: "Novos _Baianos-Preta_Pretinha.mp3" },
+    { title: "O Bêbado e a Equilibrista", artist: "Elis Regina", file: "O_bêbado_e_a_equilibrista-Elis_Regina.mp3" },
+    { title: "O Vira", artist: "Secos & Molhados", file: "O_Vira-Secos_e_molhados.mp3" },
+    { title: "Os Alquimistas Estão Chegando", artist: "Jorge Ben", file: "Os_alquimistas_estão_chegando_os_alquimistas.mp3" },
+    { title: "Paixão Ingrata", artist: "Seleção da Vitrola", file: "Paixao_ingrata.mp3" },
+    { title: "Quantas Canções É Preciso Cantar", artist: "Secos & Molhados", file: "Quantas_canções_e_preciso_cantar_Secos_E_Molhados.mp3" },
+    { title: "Que Beleza", artist: "Tim Maia", file: "Que Beleza_Tim_Maia.mp3" },
+    { title: "Ritual Negro", artist: "Seleção da Vitrola", file: "Ritual_Negro.mp3" },
+    { title: "Emoções", artist: "Roberto Carlos", file: "Roberto_Carlos-Emoções.mp3" },
+    { title: "Sampa", artist: "Caetano Veloso", file: "Sampa_Caitano_Veloso.mp3" },
+    { title: "Taj Mahal", artist: "Jorge Ben", file: "Taj_Mahal.mp3" },
+    { title: "The Girl from Ipanema", artist: "Tom Jobim", file: "The_Girl_From_Ipanema.mp3" },
+    { title: "Travessia", artist: "Milton Nascimento", file: "Travessia-Milton_Nascimento.mp3" },
+    { title: "Você", artist: "Tim Maia", file: "Voce-tim_maia.mp3" },
+    { title: "Tico-Tico no Fubá", artist: "Zequinha de Abreu", file: "Zequinha_de_Abreu-Tico_Tico_no_Fubá.mp3" }
   ];
 
-  const menuItems = [
-    {
-      title: "Deu Pra Ti",
-      subtitle: "Kleiton & Kledir",
-      track: "Deu Pra Ti",
-      music: "./audios/DeuPraTi_web.mp3",
-      color: "#54768a",
-      description: "Ouça Deu Pra Ti, de Kleiton & Kledir, e explore a seleção do acervo.",
-      url: "#catalogo",
-      action: "all"
-    },
-    {
-      title: "A Loba",
-      subtitle: "Seleção da Vitrola",
-      track: "A Loba",
-      music: "./audios/Loba.mp3",
-      color: "#71845c",
-      description: "Ouça A Loba e explore a seleção do acervo.",
-      url: "#catalogo",
-      action: "all"
-    },
-    {
-      title: "Maria Fumaça",
-      subtitle: "Kleiton & Kledir",
-      track: "Maria Fumaça",
-      music: "./audios/MariaFuma.mp3",
-      color: "#b84a27",
-      description: "Ouça Maria Fumaça, de Kleiton & Kledir, e explore a seleção do acervo.",
-      url: "#catalogo",
-      action: "all"
-    },
-    {
-      title: "Acenda o Farol",
-      subtitle: "Tim Maia",
-      track: "Acenda o Farol",
-      music: "./audios/AcendaFarol.mp3",
-      color: "#c88a22",
-      description: "Ouça Acenda o Farol, de Tim Maia, e explore a seleção do acervo.",
-      url: "#catalogo",
-      action: "all"
-    },
-    {
-      title: "Construção",
-      subtitle: "Chico Buarque",
-      track: "Construção",
-      music: "./audios/Construcao.mp3",
-      color: "#54768a",
-      description: "Ouça Construção, de Chico Buarque, e explore a seleção do acervo.",
-      url: "#catalogo",
-      action: "all"
-    },
-    {
-      title: "Expresso 2222",
-      subtitle: "Gilberto Gil",
-      track: "Expresso 2222",
-      music: "./audios/Expresso.mp3",
-      color: "#71845c",
-      description: "Ouça Expresso 2222, de Gilberto Gil, e explore a seleção do acervo.",
-      url: "#catalogo",
-      action: "all"
-    },
-    {
-      title: "Clube da Esquina",
-      subtitle: "Milton Nascimento & Lô Borges",
-      track: "Clube da Esquina",
-      music: "./audios/ClubeDaEsquina.mp3",
-      color: "#b84a27",
-      description: "Ouça Clube da Esquina, de Milton Nascimento e Lô Borges, e explore a seleção do acervo.",
-      url: "#catalogo",
-      action: "all"
-    },
-    {
-      title: "O Vira",
-      subtitle: "Secos & Molhados",
-      track: "O Vira",
-      music: "./audios/ovira.mp3",
-      color: "#c88a22",
-      description: "Ouça O Vira, de Secos & Molhados, e explore a seleção do acervo.",
-      url: "#catalogo",
-      action: "all"
-    },
-    ...featuredAlbums.map((album) => ({
-      title: album.title,
-      subtitle: `${album.artist} • ${album.year}`,
-      color: "#54768a",
-      description: `${album.title} • ${album.artist} (${album.year}). ${album.note ? `${album.note} ` : ""}Prévia de áudio indisponível; consulte a seleção com a loja.`,
-      url: "#catalogo",
-      action: "all"
-    })),
-    {
-      title: "Vitrine",
-      subtitle: "O acervo da casa",
-      color: "#c88a22",
-      description: "Explore os discos e as seleções que fazem parte do acervo do Vinil Social Clube.",
-      url: "#catalogo",
-      action: "all"
-    },
-    {
-      title: "Jazz & Blues",
-      subtitle: "Seleção internacional",
-      track: "Flower In",
-      music: "",
-      color: "#54768a",
-      description: "Encontre registros históricos de jazz e blues na curadoria do acervo.",
-      url: "#catalogo",
-      action: "jazz-blues"
-    },
-    {
-      title: "Contato",
-      subtitle: "Fale com a equipe",
-      color: "#b84a27",
-      description: "Tire dúvidas sobre discos, disponibilidade e atendimento diretamente com a loja.",
-      url: "#contato",
-      action: "contact"
-    },
-    ...CATALOG_DATA.map((record) => ({
-      title: record.title,
-      subtitle: `${record.artist} • ${curatorLabels[record.curator]}`,
-      color: record.labelColor,
-      description: `${record.highlights}. Prévia de áudio ainda indisponível; explore esta seleção no catálogo.`,
-      url: "#catalogo",
-      action: record.curator
-    }))
-  ].filter((_, index) => index < 20 || index >= 32);
+  const menuItems = tracks.map((track, index) => ({
+    title: track.title,
+    subtitle: track.artist,
+    track: track.title,
+    music: `./audios/${track.file}`,
+    color: ["#54768a", "#71845c", "#b84a27", "#c88a22"][index % 4],
+    description: `Ouça ${track.title}, de ${track.artist}, e explore a seleção do acervo.`,
+    url: "#catalogo",
+    action: "all"
+  }));
 
   const modal = document.getElementById("vitrolaModal");
   const modalWindow = document.getElementById("vitrolaWindow");
