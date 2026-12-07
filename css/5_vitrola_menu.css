@@ -596,3 +596,119 @@ body.vitrola-modal-open { overflow: hidden; }
   .turntable-label,
   .turntable-details { transition-duration: 0.01ms; }
 }
+
+/* ==========================================================================
+   SUPORTE A MODO ESCURO & ALTO CONTRASTE NO MODAL TOCA-DISCOS
+   ========================================================================== */
+body.modo-escuro .vinyl-experience__window {
+  background-color: #1b1918;
+  background-image:
+    linear-gradient(to right, rgba(243, 239, 230, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 239, 230, 0.04) 1px, transparent 1px);
+  border-color: #4e4943;
+  color: #f3efe6;
+}
+
+body.modo-escuro .vsc-modal-topbar,
+body.modo-escuro .turntable-controls {
+  border-color: #383430;
+}
+
+body.modo-escuro .vsc-modal-code,
+body.modo-escuro .vsc-rpm-tag,
+body.modo-escuro .turntable-volume label,
+body.modo-escuro .turntable-volume output {
+  color: #a8a196;
+}
+
+body.modo-escuro .vsc-rpm-tag,
+body.modo-escuro .vinyl-experience__close,
+body.modo-escuro .vinyl-experience__expand,
+body.modo-escuro .turntable-control,
+body.modo-escuro .turntable-menu-toggle,
+body.modo-escuro .turntable-explore {
+  background: #2a2724;
+  border-color: #4e4943;
+  color: #f3efe6;
+}
+
+body.modo-escuro .turntable-card {
+  background: #211f1d;
+  border-color: #4e4943;
+}
+
+body.modo-escuro .turntable-menu-item {
+  background: #2a2724;
+  border-color: #383430;
+  color: #f3efe6;
+}
+
+body.modo-escuro .turntable-menu-item .turntable-item-number,
+body.modo-escuro .turntable-menu-item .turntable-item-availability {
+  color: #a8a196;
+}
+
+body.modo-escuro .turntable-menu-item:hover,
+body.modo-escuro .turntable-menu-item[aria-checked="true"] {
+  background: var(--item-color, #d99b38);
+  color: #141312;
+  border-color: #f3efe6;
+}
+
+body.modo-escuro .turntable-menu-item:hover .turntable-item-number,
+body.modo-escuro .turntable-menu-item:hover .turntable-item-availability,
+body.modo-escuro .turntable-menu-item[aria-checked="true"] .turntable-item-number,
+body.modo-escuro .turntable-menu-item[aria-checked="true"] .turntable-item-availability {
+  color: #141312;
+}
+
+body.modo-escuro .turntable-play {
+  background: #e06d3b;
+  color: #141312;
+}
+
+body.alto-contraste .vinyl-experience__window,
+body.alto-contraste .turntable-card,
+body.alto-contraste .vsc-rpm-tag,
+body.alto-contraste .vinyl-experience__close,
+body.alto-contraste .vinyl-experience__expand,
+body.alto-contraste .turntable-control,
+body.alto-contraste .turntable-menu-toggle,
+body.alto-contraste .turntable-explore,
+body.alto-contraste .turntable-menu-item {
+  background: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+body.alto-contraste .vsc-modal-code,
+body.alto-contraste .vsc-rpm-tag,
+body.alto-contraste .turntable-speed,
+body.alto-contraste .turntable-hint,
+body.alto-contraste .turntable-volume label,
+body.alto-contraste .turntable-volume output,
+body.alto-contraste .turntable-progress-times,
+body.alto-contraste .turntable-menu-item .turntable-item-number,
+body.alto-contraste .turntable-menu-item .turntable-item-availability {
+  color: #ffffff !important;
+}
+
+body.alto-contraste .turntable-play,
+body.alto-contraste .turntable-menu-item:hover,
+body.alto-contraste .turntable-menu-item[aria-checked="true"],
+body.alto-contraste .turntable-control:hover,
+body.alto-contraste .vinyl-experience__close:hover,
+body.alto-contraste .vinyl-experience__expand:hover {
+  background: #ffe600 !important;
+  color: #000000 !important;
+  border-color: #ffe600 !important;
+}
+
+body.alto-contraste .turntable-menu-item:hover .turntable-item-number,
+body.alto-contraste .turntable-menu-item:hover .turntable-item-availability,
+body.alto-contraste .turntable-menu-item[aria-checked="true"] .turntable-item-number,
+body.alto-contraste .turntable-menu-item[aria-checked="true"] .turntable-item-availability {
+  color: #000000 !important;
+}
