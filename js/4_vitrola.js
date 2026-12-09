@@ -2,7 +2,7 @@
   "use strict";
 
   const tracks = [
-    { title: "Deu Pra Ti", artist: "Kleiton & Kledir", file: "DeuPraTi_web (1).mp3" },
+    { title: "Deu Pra Ti", artist: "Kleiton & Kledir", file: "DeuPraTi_web.mp3" },
     { title: "A Loba", artist: "Seleção da Vitrola", file: "Loba.mp3" },
     { title: "Acenda o Farol", artist: "Tim Maia", file: "AcendaFarol.mp3" },
     { title: "Maria Fumaça", artist: "Kleiton & Kledir", file: "MariaFuma.mp3" },
