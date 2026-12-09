@@ -9,7 +9,7 @@
     { title: "Clube da Esquina", artist: "Milton Nascimento & Lô Borges", file: "ClubeDaEsquina.mp3" },
     { title: "Construção", artist: "Chico Buarque", file: "Construcao.mp3" },
     { title: "Expresso 2222", artist: "Gilberto Gil", file: "Expresso.mp3" },
-    { title: "O Vira (segunda gravação)", artist: "Secos & Molhados", file: "ovira.mp3" },
+    { title: "O Vira", artist: "Secos & Molhados", file: "ovira.mp3" },
     { title: "A Minha Menina", artist: "Os Mutantes", file: "A_Minha_Menina-Os_Mutantes.mp3" },
     { title: "Acabou Chorare", artist: "Novos Baianos", file: "Acabou_chorare-Novos Baianos.mp3" },
     { title: "Águas de Março", artist: "Elis Regina & Tom Jobim", file: "Águas_De_Março-elis_e_tom.mp3" },
